@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: Erdős Problem 760 — Erdős–Gimbel Lower Bound on Subgraph Cochromatic Number
+  description: Lean 4 formalization by Gemini Neon of Erdos760.erdos_760.variants.erdos_gimbel
+    from google-deepmind/formal-conjectures, proving the Erdős–Gimbel lower bound
+    that every finite graph G with chromatic number chi(G) = m contains a subgraph H
+    with cochromatic number zeta(H) >= c * sqrt(m / log m) (explicitly c = 1/100).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+  - 05C55
+sources:
+- title: Subgraphs with a large cochromatic number
+  authors:
+  - Noga Alon
+  - Michael Krivelevich
+  - Benny Sudakov
+  location: J. Graph Theory 26 (1997), 295–297 ([AKS97]; citing the Erdős–Gimbel lower bound)
+  type: paper
+  relationship: formalizes
+  note: Formalizes the Erdős–Gimbel bound zeta(H) >> sqrt(m / log m) for a subgraph H of any finite graph G with chromatic number m, via a clique-size dichotomy and Erdős's 1947 probabilistic Ramsey lower bound.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/760.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/760.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos760.erdos_760.variants.erdos_gimbel.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/760.lean
+  relationship: adapts
+  note: Adapted SimpleGraph.Cocolorable, SimpleGraph.cochromaticNumber, and Erdos760.erdos_760.variants.erdos_gimbel.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos760.erdos_760.variants.erdos_gimbel from
+    google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos760
+  statements:
+  - name: erdos_760.variants.erdos_gimbel
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/760.lean.

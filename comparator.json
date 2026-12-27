@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos760.erdos_760.variants.erdos_gimbel"
+  ],
+  "enable_nanoda": false
+}
